@@ -1,6 +1,6 @@
 [package]
 name = "hermes-wrapped"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "A Spotify-Wrapped style year in review for a Hermes agent setup"
 license = "MIT"

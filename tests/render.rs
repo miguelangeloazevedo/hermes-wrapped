@@ -429,3 +429,44 @@ fn formats() {
     assert_eq!(format(Fmt::Int, &json!(null)), None);
     assert_eq!(format(Fmt::Text, &json!(3)), None);
 }
+
+/// `--public` drops every named list from the page, keeps the slides.
+#[test]
+fn public_mode_page_has_no_names() {
+    let mut j = demo_json();
+    let names: Vec<String> = [
+        "/projects/top",
+        "/profiles/top",
+        "/skills/top",
+        "/kanban/boards",
+    ]
+    .iter()
+    .flat_map(|p| {
+        j.pointer(p)
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default()
+    })
+    .filter_map(|row| {
+        ["name", "profile", "board"]
+            .iter()
+            .find_map(|k| row.get(*k).and_then(Value::as_str).map(str::to_owned))
+    })
+    .filter(|n| n.len() > 3 && n != "default")
+    .collect();
+    assert!(!names.is_empty());
+    hermes_wrapped::public::redact(&mut j);
+    let html = render::render_json(&j).unwrap();
+    for n in &names {
+        assert!(
+            !html.contains(n.as_str()),
+            "{n} leaked into the public page"
+        );
+    }
+    for key in ["profiles", "skills", "projects", "kanban"] {
+        assert!(
+            html.contains(&format!("data-key=\"{key}\"")),
+            "{key} slide dropped"
+        );
+    }
+}

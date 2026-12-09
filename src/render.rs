@@ -1043,7 +1043,12 @@ pub fn slides(j: &Value) -> Vec<Slide> {
         let mut s = S::new(j);
         s.kicker("Projects");
         s.big("/projects/distinct", Fmt::Int, "");
-        s.label("Agent-hours");
+        if j.pointer("/projects/top")
+            .and_then(Value::as_array)
+            .is_some_and(|a| !a.is_empty())
+        {
+            s.label("Agent-hours");
+        }
         s.bars("/projects/top", "name", "agent_hours", Fmt::F1, 5);
         add("projects", s);
     }

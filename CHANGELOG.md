@@ -4,6 +4,16 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
+### Added
+
+- `--public` writes a publishable deck and JSON: project, profile, skill and board names, source paths and the first prompt are dropped, and every count is kept.
+
+### Fixed
+
+- The projects slide no longer shows an "Agent-hours" label when there is no project list under it.
+
 ## [0.1.0] - 2026-12-09
 
 First public release.
@@ -16,5 +26,6 @@ First public release.
 - An anonymous 1080x1920 share card in four colourways.
 - `--demo` mode, which renders a synthetic dataset.
 
-[Unreleased]: https://github.com/miguelangeloazevedo/hermes-wrapped/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/miguelangeloazevedo/hermes-wrapped/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/miguelangeloazevedo/hermes-wrapped/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/miguelangeloazevedo/hermes-wrapped/releases/tag/v0.1.0

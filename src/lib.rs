@@ -8,6 +8,7 @@ pub mod context;
 pub mod demo;
 pub mod model;
 pub mod personality;
+pub mod public;
 pub mod render;
 pub mod sources;
 pub mod stats;

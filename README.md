@@ -44,8 +44,8 @@ Everything runs locally and read-only. Nothing is uploaded.
 Grab the latest build for your platform from [Releases](https://github.com/miguelangeloazevedo/hermes-wrapped/releases), unpack it and run it:
 
 ```sh
-tar -xzf hermes-wrapped-v0.1.0-aarch64-apple-darwin.tar.gz
-cd hermes-wrapped-v0.1.0-aarch64-apple-darwin
+tar -xzf hermes-wrapped-v0.2.0-aarch64-apple-darwin.tar.gz
+cd hermes-wrapped-v0.2.0-aarch64-apple-darwin
 ./hermes-wrapped
 ```
 
@@ -78,6 +78,7 @@ hermes-wrapped                          # this year, opens the deck in your brow
 hermes-wrapped --year 2026 --name Alex  # pick the year and the name on the cover
 hermes-wrapped --demo                   # synthetic data, reads nothing
 hermes-wrapped --json-only --no-open    # stats JSON only, no browser
+hermes-wrapped --public                 # a version you can publish: counts only, no names
 ```
 
 It prints a one-line summary. Unless `--no-open` or `--json-only` is set, it then opens the deck. Navigate with tap or click (the left third goes back), arrow keys, Page Up/Down, Home/End or swipe.
@@ -95,6 +96,7 @@ It prints a one-line summary. Unless `--no-open` or `--json-only` is set, it the
 | `--json-only` | Write the stats JSON only |
 | `--show-first-prompt` | Add a slide with your first prompt of the year (off by default) |
 | `--demo` | Synthetic dataset; writes `hermes-wrapped-demo-<year>.*` |
+| `--public` | Publishable deck: drops project, profile, skill and board names, source paths and the first prompt, keeps every count; writes `hermes-wrapped-public-<year>.*` |
 
 ## What it reads
 
@@ -139,6 +141,7 @@ Times are bucketed in your local time zone. The year runs from 1 January 00:00 t
 - **No credentials.** `auth.json`, `secrets/`, `vault/`, `mcp-tokens/`, `.env` and any file whose name contains `token`, `key` or `secret` are refused, not read.
 - **No network.** There are no network calls at runtime and no telemetry. Fonts and images are embedded.
 - **No message text.** Message content is never stored or written out. Claude Code transcripts are parsed in memory to tell prompts apart and count tool calls, and the text is then dropped. The only text that can reach the output is your first prompt, and only with `--show-first-prompt`.
+- **Publishing.** Use `--public` for a deck you can put online. It keeps every number but drops all project, repo, profile, skill and board names, source paths and the first prompt.
 - **Your page vs. the share card.** The local page and the JSON can show real project, repo, profile and board names, because they are for your eyes. The share card never contains project, repo, profile or board names, paths or emails.
 
 Found a privacy or safety problem? See [SECURITY.md](SECURITY.md).

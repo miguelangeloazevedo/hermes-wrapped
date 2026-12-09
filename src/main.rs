@@ -52,6 +52,10 @@ struct Cli {
     /// Render a fully synthetic dataset; reads no sources.
     #[arg(long)]
     demo: bool,
+    /// Publishable output: drop project, profile, skill and board names,
+    /// source paths and the first prompt; keep every count.
+    #[arg(long)]
+    public: bool,
 }
 
 fn default_year() -> i32 {
@@ -138,13 +142,19 @@ fn main() -> Result<()> {
     // Demo output gets its own file names so it never replaces a real run.
     let stem = if cli.demo {
         format!("hermes-wrapped-demo-{}", cli.year)
+    } else if cli.public {
+        format!("hermes-wrapped-public-{}", cli.year)
     } else {
         format!("hermes-wrapped-{}", cli.year)
     };
 
     std::fs::create_dir_all(&out_dir).with_context(|| format!("create {}", out_dir.display()))?;
     let json_path = out_dir.join(format!("{stem}.json"));
-    let json = serde_json::to_string_pretty(&wrapped)?;
+    let mut doc = serde_json::to_value(&wrapped)?;
+    if cli.public {
+        hermes_wrapped::public::redact(&mut doc);
+    }
+    let json = serde_json::to_string_pretty(&doc)?;
     std::fs::write(&json_path, json).with_context(|| format!("write {}", json_path.display()))?;
 
     let s = &wrapped.sources;
@@ -172,7 +182,7 @@ fn main() -> Result<()> {
     println!("json: {}", json_path.display());
     if !cli.json_only {
         let html_path = out_dir.join(format!("{stem}.html"));
-        let html = render::render(&wrapped)?;
+        let html = render::render_json(&doc)?;
         std::fs::write(&html_path, html)
             .with_context(|| format!("write {}", html_path.display()))?;
         println!("html: {}", html_path.display());
