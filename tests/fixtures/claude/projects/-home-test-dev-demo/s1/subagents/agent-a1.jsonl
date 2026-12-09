@@ -1,0 +1,2 @@
+{"type":"user","timestamp":"2026-03-01T10:05:00Z","sessionId":"s1","cwd":"/home/test/dev/demo","isSidechain":true,"message":{"role":"user","content":"synthetic subtask"}}
+{"type":"assistant","timestamp":"2026-03-01T10:06:00Z","sessionId":"s1","cwd":"/home/test/dev/demo","isSidechain":true,"message":{"id":"m9","model":"claude-test","usage":{"input_tokens":1,"output_tokens":2},"content":[{"type":"tool_use","name":"Read","input":{"file_path":"x"}}]}}

@@ -1,0 +1,15 @@
+name: Feature request
+description: A new slide, source or option
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Where would the data come from
+      description: Which file or table, and which fields

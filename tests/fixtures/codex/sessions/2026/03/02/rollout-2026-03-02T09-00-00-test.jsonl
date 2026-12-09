@@ -1,0 +1,8 @@
+{"timestamp":"2026-03-02T09:00:00Z","type":"session_meta","payload":{"id":"c1","timestamp":"2026-03-02T09:00:00Z","cwd":"/home/test/dev/codexproj","originator":"codex_exec","cli_version":"0.0.0","source":"exec","model_provider":"openai"}}
+{"timestamp":"2026-03-02T09:00:00Z","type":"turn_context","payload":{"model":"gpt-test","cwd":"/home/test/dev/codexproj"}}
+{"timestamp":"2026-03-02T09:00:01Z","type":"event_msg","payload":{"type":"user_message","message":"synthetic prompt"}}
+{"timestamp":"2026-03-02T09:00:10Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{}"}}
+{"timestamp":"2026-03-02T09:00:20Z","type":"response_item","payload":{"type":"custom_tool_call","name":"exec","input":"ls"}}
+{"timestamp":"2026-03-02T09:00:30Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":1000,"cached_input_tokens":800,"output_tokens":50,"reasoning_output_tokens":10,"total_tokens":1050}}}}
+{"timestamp":"2026-03-02T09:00:40Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[]}}
+{"timestamp":"2026-03-02T09:01:00Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":2000,"cached_input_tokens":1500,"output_tokens":80,"reasoning_output_tokens":20,"total_tokens":2080}}}}

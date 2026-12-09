@@ -1,0 +1,1045 @@
+/* Hallmark · macrostructure: story-deck (9:16 slides, full-bleed colour per slide) · genre: playful · theme: studied-DNA (owner brief: Spotify 2024-25 saturated) · contrast: pass (40-41) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · mobile: pass (34, 49, 50-57) */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 */
+/* hermes-wrapped deck: full-bleed saturated colour, one loud colour per
+   slide, heavy condensed display type, giant looping shapes.
+   Motion: transform and opacity only. Sizes in container units of #frame.
+   Colours come from the generated tokens (--ink, --pink ... and the
+   per-slide --bg, --fg, --hl, --card, --cfg, --a1, --a2). */
+:root {
+  --f-display: "Anton", "Impact", "Haettenschweiler", "Arial Narrow", sans-serif;
+  --f-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --f-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Type scale, one role per step. */
+  --fs-mega: 22.6cqw;
+  --fs-title: 12cqw;
+  --fs-stat: 9.4cqw;
+  --fs-lead: 5.4cqw;
+  --fs-body: 4.4cqw;
+  --fs-label: 3.1cqw;
+  --fs-micro: 2.5cqw;
+  /* Spacing scale. */
+  --s1: 1.2cqw;
+  --s2: 2.4cqw;
+  --s3: 3.6cqw;
+  --s4: 4.8cqw;
+  --s6: 7.2cqw;
+  --r-card: 3.6cqw;
+  /* Motion. Strong ease-out for entrances, a drawer curve for the reveal,
+     a small overshoot for things that land. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-wipe: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-land: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --t-wipe: 620ms;
+  --t0: 120ms;
+  /* Logo: 28 px tall on a 1080 px wide frame. */
+  --logo-h: 2.6cqw;
+  --px: 0;
+  --py: 0;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  overflow-x: clip;
+}
+body {
+  display: grid;
+  place-items: center;
+}
+#frame {
+  position: relative;
+  width: min(100vw, calc(100vh * 9 / 16));
+  height: min(100vh, calc(100vw * 16 / 9));
+  overflow: hidden;
+  container-type: size;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  background: var(--bg, var(--pink));
+  isolation: isolate;
+}
+@media (min-aspect-ratio: 10/16) {
+  #frame {
+    border-radius: 2.2cqw;
+  }
+}
+
+/* Progress: one segment per slide, filled with scaleX, in the slide's ink. */
+#bar {
+  position: absolute;
+  z-index: 6;
+  top: var(--s2);
+  left: var(--s3);
+  right: var(--s3);
+  display: flex;
+  gap: 0.8cqw;
+  pointer-events: none;
+}
+#bar i {
+  position: relative;
+  flex: 1;
+  height: 0.7cqw;
+  border-radius: 1cqw;
+  overflow: hidden;
+}
+#bar i::before,
+#bar i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+}
+#bar i::before {
+  opacity: 0.25;
+}
+#bar i::after {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease-out);
+}
+#bar i.done::after {
+  transform: scaleX(1);
+}
+
+/* Slides. Only the active slide and, during a reveal, the one under it are
+   rendered; every other slide is hidden at once. */
+#deck {
+  position: absolute;
+  inset: 0;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  color: var(--fg);
+}
+.slide.on {
+  visibility: visible;
+  z-index: 2;
+}
+.slide.out {
+  visibility: visible;
+  z-index: 1;
+}
+.stage {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 12cqw var(--s6) 15cqw;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* Reveal: the next colour floods out of the tap point as a growing disc,
+   the old slide's type fades first so no text ever overlaps, then the new
+   slide's content enters on the fresh colour. */
+.slide::before {
+  content: "";
+  position: absolute;
+  left: var(--ox, 100%);
+  top: var(--oy, 50%);
+  width: 120cqw;
+  height: 120cqw;
+  margin: -60cqw 0 0 -60cqw;
+  border-radius: 50%;
+  background: var(--bg);
+  transform: scale(0);
+  pointer-events: none;
+}
+.slide.enter::before {
+  animation: flood var(--t-wipe) var(--ease-wipe) both;
+}
+.slide.enter > .stage {
+  background: transparent;
+  --t0: 330ms;
+}
+.slide.out .inner,
+.slide.out .shapes,
+.slide.out .logo {
+  animation: fade-away 180ms var(--ease-out) both;
+}
+@keyframes flood {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(3.7);
+  }
+}
+@keyframes fade-away {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.slide.enter .logo {
+  animation: appear 280ms var(--ease-out) both 330ms;
+}
+.slide.enter .hero-ring {
+  animation: spin 18s linear infinite, appear 320ms var(--ease-out) both 330ms;
+}
+
+/* Giant shapes: each bleeds off an edge. The outer element holds position
+   and pointer parallax, the middle loops (spin, morph, bob, rock), the svg
+   makes the entrance. */
+.shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.sh {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  transform: translate3d(calc(-50% + var(--px) * var(--d) * 2.4cqw), calc(-50% + var(--py) * var(--d) * 2.4cqw), 0);
+}
+.sh b {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sh svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--c);
+  overflow: visible;
+}
+.slide.on .m-spin b {
+  animation: spin var(--t) linear infinite;
+}
+.slide.on .m-spin-r b {
+  animation: spin var(--t) linear infinite reverse;
+}
+.slide.on .m-morph b {
+  animation: morph var(--t) ease-in-out infinite alternate;
+}
+.slide.on .m-bob b {
+  animation: bob var(--t) ease-in-out infinite alternate;
+}
+.slide.on .m-rock b {
+  animation: rock var(--t) ease-in-out infinite alternate;
+}
+.slide.play .sh svg {
+  animation: shape-in 1100ms var(--ease-land) both calc(var(--t0) + var(--k) * 90ms + 30ms);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes morph {
+  0% {
+    transform: rotate(0deg) scale(1, 1);
+  }
+  33% {
+    transform: rotate(40deg) scale(1.12, 0.9);
+  }
+  66% {
+    transform: rotate(95deg) scale(0.92, 1.1);
+  }
+  100% {
+    transform: rotate(150deg) scale(1.06, 0.96);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translate3d(0, -3%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, 4%, 0) scale(1.06);
+  }
+}
+@keyframes rock {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+@keyframes shape-in {
+  from {
+    opacity: 0;
+    transform: scale(0.35) rotate(-50deg);
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+/* Logo: the brand file itself as a background image, picked per slide by
+   background luminance, small and centred at the bottom. */
+.logo {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 4.6cqw;
+  width: calc(var(--logo-h) * 560 / 206);
+  height: var(--logo-h);
+  transform: translateX(-50%);
+  background: var(--logo-on-dark) center / contain no-repeat;
+  opacity: 0.8;
+  pointer-events: none;
+}
+[data-logo="on-light"] .logo {
+  background-image: var(--logo-on-light);
+}
+
+/* Entrance choreography: blocks enter in reading order with gaps that
+   shrink down the slide. List containers do not animate; their rows do. */
+.inner > :nth-child(1) { --d: calc(var(--t0) + 0ms); }
+.inner > :nth-child(2) { --d: calc(var(--t0) + 90ms); }
+.inner > :nth-child(3) { --d: calc(var(--t0) + 210ms); }
+.inner > :nth-child(4) { --d: calc(var(--t0) + 290ms); }
+.inner > :nth-child(5) { --d: calc(var(--t0) + 350ms); }
+.inner > :nth-child(n + 6) { --d: calc(var(--t0) + 390ms); }
+.slide.play .inner > * {
+  animation: rise 640ms var(--ease-out) both var(--d);
+}
+.slide.play .inner > .kicker {
+  animation-name: pop-in;
+  animation-duration: 520ms;
+}
+.slide.play .inner > .big,
+.slide.play .inner > .year,
+.slide.play .inner > .persona,
+.slide.play .inner > .mega,
+.slide.play .inner > .stats,
+.slide.play .inner > .bars,
+.slide.play .inner > .cal,
+.slide.play .inner > .cols,
+.slide.play .inner > .split,
+.slide.play .inner > .go-row,
+.slide.play .inner > .share,
+.slide.play .inner > .ring {
+  animation: none;
+}
+/* Kinetic type: lines rise out of a clip, letters one by one. */
+.ln {
+  display: block;
+  overflow: hidden;
+  padding: 0.36em 0.04em 0.36em;
+  margin: -0.36em -0.04em -0.36em;
+}
+.ch {
+  display: inline-block;
+}
+.slide.play .big .ln > *,
+.slide.play .year .ln > *,
+.slide.play .persona .ln > * {
+  display: inline-block;
+  animation: line-up 900ms var(--ease-out) both var(--d);
+}
+.slide.play .mega .ch {
+  animation: line-up 820ms var(--ease-out) both calc(var(--t0) + var(--dl));
+}
+@keyframes line-up {
+  from {
+    transform: translate3d(0, 150%, 0) rotate(6deg);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4cqw, 0);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.6cqw, 0) scale(0.86);
+  }
+}
+p,
+ol,
+h1,
+blockquote {
+  margin: 0;
+}
+
+/* Labels: mono, uppercase, in a pill. */
+.kicker {
+  align-self: flex-start;
+  padding: 1cqw 2.4cqw 0.9cqw;
+  border: 0.4cqw solid var(--fg);
+  border-radius: 10cqw;
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.sub,
+.stat .l,
+.mo span,
+.col span,
+.bars .bl,
+.credit {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.big {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: min(var(--fs, 40cqw), 40cqw);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--hl);
+  font-variant-numeric: tabular-nums;
+}
+.big .n,
+.mid .n {
+  display: inline-block;
+}
+.big .unit {
+  font-size: 0.42em;
+  margin-left: 0.04em;
+  color: var(--fg);
+}
+.mid {
+  font-family: var(--f-display);
+  font-size: 20cqw;
+  line-height: 0.9;
+  color: var(--hl);
+}
+.title {
+  font-family: var(--f-display);
+  font-size: var(--fs, var(--fs-title));
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--hl);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.sub {
+  margin-top: calc(-1 * var(--s1));
+  font-size: var(--fs-label);
+  line-height: 1.3;
+  color: var(--fg);
+}
+.quote {
+  font-size: var(--fs-lead);
+  font-weight: 800;
+  line-height: 1.3;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-card);
+  background: var(--card);
+  color: var(--cfg);
+  overflow-wrap: anywhere;
+  max-height: 80cqw;
+  overflow: hidden;
+}
+
+/* Stat cards: rounded tiles in a grid, the slide colour inverted. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s1);
+  min-width: 0;
+  padding: 2.6cqw 3cqw 2.4cqw;
+  border-radius: var(--r-card);
+  background: var(--card);
+  color: var(--cfg);
+}
+.stats > .stat:only-child {
+  grid-column: 1 / -1;
+}
+.stats > .stat:last-child:nth-child(odd):not(:only-child) {
+  grid-column: 1 / -1;
+}
+/* Three figures sit on one row. */
+.stats.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.stats.three > .stat,
+.stats.three > .stat:last-child:nth-child(odd) {
+  grid-column: auto;
+}
+.stats.three .stat .l {
+  font-size: var(--fs-micro);
+}
+.stats.three .stat .n {
+  font-size: min(6.6cqw, var(--fit, 99cqw));
+}
+.stat .n:not([data-f="text"]) {
+  white-space: nowrap;
+}
+.slide[data-key="activity"] .big,
+.slide[data-key="profiles"] .big {
+  font-size: min(var(--fs, 30cqw), 30cqw);
+}
+.slide[data-key="kanban"] .big {
+  font-size: min(var(--fs, 24cqw), 24cqw);
+}
+.slide[data-key="kanban"] .bars {
+  gap: var(--s1);
+}
+.stat .l {
+  font-size: var(--fs-micro);
+  line-height: 1.2;
+}
+.stat .n {
+  font-family: var(--f-display);
+  font-size: min(var(--fs-stat), var(--fit, 99cqw));
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.stat .n[data-f="text"],
+.stat .n[data-f="date"],
+.stat .n[data-f="daymonth"] {
+  font-size: 6cqw;
+  overflow-wrap: normal;
+  text-transform: uppercase;
+}
+.slide.play .stat {
+  animation: card-in 640ms var(--ease-land) both calc(var(--d) + var(--k, 0ms));
+}
+.stat:nth-child(2) { --k: 60ms; --tilt: 1.4deg; }
+.stat:nth-child(3) { --k: 130ms; --tilt: -1.2deg; }
+.stat:nth-child(4) { --k: 170ms; }
+.stat:nth-child(5) { --k: 220ms; --tilt: 1deg; }
+.stat:nth-child(n + 6) { --k: 250ms; }
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6cqw, 0) rotate(var(--tilt, -2deg)) scale(0.9);
+  }
+}
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding-top: var(--s3);
+}
+.slide.play .split > .kicker {
+  animation: pop-in 520ms var(--ease-out) both var(--d);
+}
+.slide.play .split > .mid {
+  animation: rise 760ms var(--ease-out) both calc(var(--d) + 60ms);
+}
+.split > .stats {
+  --d: calc(var(--t0) + 440ms);
+}
+
+/* Ranked bars: label and figure on a line, a thick rounded bar below that
+   draws from the left. Text never sits on the fill. */
+.bars {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.8cqw var(--s2);
+}
+.bars li::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 2.6cqw;
+  border-radius: 2cqw;
+  background: var(--card);
+  transform: scaleX(var(--w));
+  transform-origin: left;
+}
+.slide.play .bars li {
+  animation: rise 560ms var(--ease-out) both;
+  animation-delay: calc(var(--d) + var(--i) * 70ms);
+}
+.slide.play .bars li::after {
+  animation: grow 900ms var(--ease-out) both;
+  animation-delay: calc(var(--d) + 120ms + var(--i) * 70ms);
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bars .bl {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-label);
+  line-height: 1.3;
+}
+.bars .bv {
+  font-family: var(--f-display);
+  font-size: 6.4cqw;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Year calendar: months light up in order. */
+.cal {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s2) var(--s3);
+}
+.slide.play .mo {
+  animation: pop-in 520ms var(--ease-out) both;
+  animation-delay: calc(var(--d) + var(--i) * 35ms);
+}
+.mo span {
+  display: block;
+  font-size: var(--fs-micro);
+  line-height: 1.2;
+  margin-bottom: 0.6cqw;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.45cqw;
+}
+.days i {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.days i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  opacity: 0.14;
+}
+.days i.x::before {
+  opacity: 0;
+}
+.days i.l1::before { opacity: 0.4; }
+.days i.l2::before { opacity: 0.6; }
+.days i.l3::before { opacity: 0.8; }
+.days i.l4::before { opacity: 1; }
+
+/* Clock columns: grow from the baseline, left to right. */
+.cols {
+  display: grid;
+  gap: 0.6cqw;
+  align-items: end;
+  height: 22cqw;
+}
+.cols.c24 {
+  grid-template-columns: repeat(24, 1fr);
+}
+.cols.c7 {
+  grid-template-columns: repeat(7, 1fr);
+  height: 15cqw;
+  gap: 1.4cqw;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 0.6cqw;
+}
+.col i {
+  display: block;
+  height: max(calc(var(--h) * (100% - 3.6cqw)), 0.6cqw);
+  border-radius: 1cqw;
+  background: var(--hl);
+  transform-origin: bottom;
+}
+.slide.play .col i {
+  animation: up 760ms var(--ease-land) both;
+  animation-delay: calc(var(--d) + var(--i) * 22ms);
+}
+.slide.play .c7 .col i {
+  animation-delay: calc(var(--d) + var(--i) * 50ms);
+}
+@keyframes up {
+  from {
+    transform: scaleY(0);
+  }
+}
+.col span {
+  font-size: var(--fs-micro);
+  line-height: 3cqw;
+  height: 3cqw;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+/* Ring text on a circle, spinning slowly. */
+.ring {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.ring text {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  fill: var(--fg);
+}
+.slide.on .ring {
+  animation: spin 18s linear infinite;
+}
+.hero-ring {
+  position: absolute;
+  z-index: -1;
+  bottom: calc(100% - 6cqw);
+  right: -4cqw;
+  width: 44cqw;
+}
+
+/* Cover: the showpiece. */
+.mega {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--fs-mega);
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  color: var(--hl);
+}
+.year {
+  font-family: var(--f-display);
+  font-size: 40cqw;
+  line-height: 0.84;
+  color: var(--cream);
+  margin-top: -1cqw;
+}
+.t-pink .year {
+  color: var(--ink);
+}
+.go-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36cqw;
+  align-items: center;
+  gap: var(--s3);
+}
+.go-row .stats {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sticker {
+  position: relative;
+  width: 36cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--a1);
+  color: var(--ink);
+}
+.sticker .ring {
+  position: absolute;
+  inset: 3cqw;
+  width: calc(100% - 6cqw);
+}
+.sticker .ring text {
+  fill: var(--ink);
+}
+.go {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 19cqw;
+  height: 19cqw;
+  margin: -9.5cqw 0 0 -9.5cqw;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--a1);
+  font-family: var(--f-display);
+  font-size: 4.6cqw;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.go:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (pointer: fine) {
+  .go:hover {
+    transform: scale(1.06);
+  }
+}
+.go:focus-visible,
+.cw button:focus-visible,
+#dl:focus-visible {
+  outline: 0.6cqw solid var(--fg);
+  outline-offset: 0.6cqw;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.slide.play .go-row .stat {
+  --d: calc(var(--t0) + 640ms);
+}
+.slide.play .sticker {
+  animation: sticker-in 900ms var(--ease-land) both calc(var(--t0) + 560ms);
+}
+@keyframes sticker-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-120deg);
+  }
+}
+.slide[data-key="cover"] .inner {
+  align-self: stretch;
+  justify-content: center;
+}
+.credit {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: -3.4cqw;
+  text-align: center;
+  font-size: var(--fs-micro);
+  line-height: 1;
+  color: var(--fg);
+}
+.slide[data-key="cover"] .logo {
+  --logo-h: 5.2cqw;
+  bottom: 4.4cqw;
+  opacity: 1;
+}
+.slide.play .inner > .credit {
+  animation: rise 640ms var(--ease-out) both calc(var(--t0) + 820ms);
+}
+.slide.play[data-key="cover"] .logo {
+  animation: rise 640ms var(--ease-out) both calc(var(--t0) + 880ms);
+}
+
+/* Top model hero: the star bursts open, the name lands. */
+.slide[data-key="models"] .sh:first-child svg {
+  opacity: 0.9;
+}
+.slide.play[data-key="models"] .sh:first-child svg {
+  animation: burst 1500ms var(--ease-land) both calc(var(--t0) + 40ms);
+}
+.slide.play[data-key="models"] .inner > .title {
+  animation: land 900ms var(--ease-land) both calc(var(--t0) + 200ms);
+}
+@keyframes burst {
+  from {
+    opacity: 0;
+    transform: scale(0.1) rotate(-180deg);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2cqw, 0) scale(1.5);
+  }
+}
+.title,
+.persona {
+  transform-origin: left center;
+}
+
+/* Personality hero: the star blooms behind, the name rises and lands. */
+.persona {
+  font-family: var(--f-display);
+  font-size: var(--fs, 20cqw);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--hl);
+  overflow-wrap: anywhere;
+}
+.tagline {
+  font-size: var(--fs-lead);
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--fg);
+  text-wrap: balance;
+}
+.slide.play[data-key="personality"] .sh:first-child svg {
+  animation: burst 1700ms var(--ease-land) both calc(var(--t0) + 20ms);
+}
+.slide.play[data-key="personality"] .inner > .persona {
+  animation: land 1000ms var(--ease-land) both calc(var(--t0) + 260ms);
+}
+.slide.play[data-key="personality"] .inner > .tagline {
+  animation-delay: calc(var(--t0) + 560ms);
+}
+.slide[data-key="personality"] .inner > .stats {
+  --d: calc(var(--t0) + 700ms);
+}
+
+/* Share hero: the card is dealt onto the slide, a sheen crosses it. */
+.share {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s3);
+}
+.card {
+  position: relative;
+  box-shadow: 0 0 0 0.8cqw var(--ink);
+  width: 64cqw;
+  aspect-ratio: 9 / 16;
+  border-radius: 3cqw;
+  overflow: hidden;
+  transform: rotate(-2.5deg);
+}
+#card {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sheen {
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 40%, var(--cream) 50%, transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+}
+.slide.play .card {
+  animation: deal 1000ms var(--ease-land) both calc(var(--t0) + 140ms);
+}
+.slide.play .sheen {
+  animation: sheen 900ms var(--ease-out) both calc(var(--t0) + 900ms);
+}
+.slide.play .cw button {
+  animation: pop-in 480ms var(--ease-land) both calc(var(--t0) + 760ms + var(--k, 0ms));
+}
+.cw button:nth-child(2) { --k: 50ms; }
+.cw button:nth-child(3) { --k: 90ms; }
+.cw button:nth-child(4) { --k: 120ms; }
+.slide.play #dl {
+  animation: rise 560ms var(--ease-out) both calc(var(--t0) + 920ms);
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30cqw, 0) rotate(14deg) scale(0.8);
+  }
+}
+@keyframes sheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40%, 0, 0);
+  }
+  30% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(40%, 0, 0);
+  }
+}
+.cw {
+  display: flex;
+  gap: var(--s2);
+}
+.cw button {
+  width: 10cqw;
+  height: 10cqw;
+  border-radius: 50%;
+  border: 0.6cqw solid var(--ink);
+  background: var(--sw);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.cw button:active {
+  transform: scale(0.92);
+}
+.cw button[aria-checked="true"] {
+  box-shadow: 0 0 0 0.6cqw var(--bg), 0 0 0 1.2cqw var(--ink);
+}
+#dl {
+  white-space: nowrap;
+  padding: 3cqw 7cqw 2.8cqw;
+  border: 0;
+  border-radius: 10cqw;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+#dl:active {
+  transform: scale(0.97);
+}
+
+/* Reduced motion: no travel, no loops, no flood. The next slide fades in
+   over the old one, which is hidden once it is covered. */
+@media (prefers-reduced-motion: reduce) {
+  .slide.out {
+    visibility: hidden;
+  }
+  .slide.enter::before {
+    animation: none;
+  }
+  .slide.enter > .stage {
+    background: var(--bg);
+  }
+  .slide.enter {
+    animation: calm-in 360ms ease both;
+  }
+  .slide.out .inner,
+  .slide.out .shapes,
+  .slide.out .logo {
+    animation: none;
+  }
+  .slide *,
+  .slide *::before,
+  .slide *::after,
+  .slide.on .ring {
+    animation: none !important;
+    transition: none !important;
+  }
+  .sh {
+    transform: translate3d(-50%, -50%, 0);
+  }
+  #bar i::after {
+    transition: none;
+  }
+  @keyframes calm-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

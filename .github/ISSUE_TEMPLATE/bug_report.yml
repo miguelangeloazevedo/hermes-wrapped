@@ -1,0 +1,31 @@
+name: Bug report
+description: Something is wrong or a number looks off
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not paste real wrapped output, prompts, project names or paths. Use `--demo` output or a synthetic fixture."
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `hermes-wrapped --version`
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and architecture
+      placeholder: macOS 26 arm64
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce

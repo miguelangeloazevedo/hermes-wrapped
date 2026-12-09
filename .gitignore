@@ -1,0 +1,11 @@
+target/
+.DS_Store
+*.db
+*.sqlite
+
+# internal build notes, kept local
+SPEC.md
+HANDOFF.md
+docs/reviews/
+hermes-wrapped-*.json
+hermes-wrapped-*.html
