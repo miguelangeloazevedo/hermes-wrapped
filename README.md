@@ -44,7 +44,8 @@ Everything runs locally and read-only. Nothing is uploaded.
 Grab the latest build for your platform from [Releases](https://github.com/miguelangeloazevedo/hermes-wrapped/releases), unpack it and run it:
 
 ```sh
-tar -xzf hermes-wrapped-*-aarch64-apple-darwin.tar.gz
+tar -xzf hermes-wrapped-v0.1.0-aarch64-apple-darwin.tar.gz
+cd hermes-wrapped-v0.1.0-aarch64-apple-darwin
 ./hermes-wrapped
 ```
 
